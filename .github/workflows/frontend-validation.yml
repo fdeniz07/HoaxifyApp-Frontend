@@ -1,0 +1,36 @@
+name: Frontend validation
+
+on:
+  pull_request:
+    paths:
+      - "ws_frontend/**"
+      - ".github/workflows/frontend-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "ws_frontend/**"
+      - ".github/workflows/frontend-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ws_frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ws_frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
