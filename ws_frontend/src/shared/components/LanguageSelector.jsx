@@ -1,47 +1,39 @@
-import { useTransition } from "react";
 import { Container } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
+
+const languages = [
+  { code: "en", label: "English", flag: "us" },
+  { code: "tr", label: "Türkçe", flag: "tr" },
+  { code: "de", label: "Deutsch", flag: "de" },
+];
 
 export function LanguageSelector() {
   const { i18n } = useTranslation();
 
-  const onSelectLanguage = (language) => {
-    //Local tarayici ayarlarinin hafizada tutulmasi
-    i18n.changeLanguage(language);
+  const onSelectLanguage = async (language) => {
+    await i18n.changeLanguage(language);
     localStorage.setItem("lang", language);
   };
 
   return (
-    <>
-      <Container className="justify-content-center d-flex my-3">
-      <img
-        src="https://flagcdn.com/24x18/us.png"
-        width="24"
-        height="18"
-        alt="English"
-        role="button"
-        onClick={() => onSelectLanguage("en")}
-        className="mx-1"
-      ></img>
-      <img
-        src="https://flagcdn.com/24x18/tr.png"
-        width="24"
-        height="18"
-        alt="Türkce"
-        role="button"
-        onClick={() => onSelectLanguage("tr")}
-        className="mx-1"
-      ></img>
-      <img
-        src="https://flagcdn.com/24x18/de.png"
-        width="24"
-        height="18"
-        alt="Deutsch"
-        role="button"
-        onClick={() => onSelectLanguage("de")}
-        className="mx-1"
-      ></img>
-      </Container>
-    </>
+    <Container className="justify-content-center d-flex my-3">
+      {languages.map((language) => (
+        <button
+          key={language.code}
+          type="button"
+          onClick={() => onSelectLanguage(language.code)}
+          aria-label={`Change language to ${language.label}`}
+          aria-pressed={i18n.language === language.code}
+          className="border-0 bg-transparent p-0 mx-1"
+        >
+          <img
+            src={`https://flagcdn.com/24x18/${language.flag}.png`}
+            width="24"
+            height="18"
+            alt=""
+          />
+        </button>
+      ))}
+    </Container>
   );
 }

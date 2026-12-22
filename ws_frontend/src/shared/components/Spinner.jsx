@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+
 export function Spinner(props) {
   const { sm } = props;
 
@@ -8,3 +10,7 @@ export function Spinner(props) {
     ></span>
   );
 }
+
+Spinner.propTypes = {
+  sm: PropTypes.bool,
+};

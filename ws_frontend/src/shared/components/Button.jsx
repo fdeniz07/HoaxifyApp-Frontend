@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Spinner } from "./Spinner";
 
 export function Button({ apiProgress, disabled, children }) {
@@ -11,3 +12,14 @@ export function Button({ apiProgress, disabled, children }) {
     </button>
   );
 }
+
+Button.propTypes = {
+  apiProgress: PropTypes.bool,
+  disabled: PropTypes.bool,
+  children: PropTypes.node,
+};
+
+Button.defaultProps = {
+  apiProgress: false,
+  disabled: false,
+};

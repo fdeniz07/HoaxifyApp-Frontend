@@ -1,9 +1,22 @@
+
+import PropTypes from "prop-types";
+
 export function Alert(props) {
-  const { children, styleType,center } = props;
+  const { children, styleType, center } = props;
 
   return (
-
-    // Alert tipi belirtilmemisse ya da basarili ise success olarak göster, 3. parametre center secili ise yaziyi ortaya alir
-     <div className={`alert alert-${styleType || "success"} ${center ? "text-center" : ''}`}>{children}</div>
-  )
+    <div
+      className={`alert alert-${styleType || "success"} ${
+        center ? "text-center" : ""
+      }`}
+    >
+      {children}
+    </div>
+  );
 }
+
+Alert.propTypes = {
+  children: PropTypes.node,
+  styleType: PropTypes.string,
+  center: PropTypes.bool,
+};

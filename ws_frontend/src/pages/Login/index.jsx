@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/shared/components/Input";
 import { useTranslation } from "react-i18next";
 import { Alert } from "@/shared/components/Alert";
@@ -35,7 +35,6 @@ function Login() {
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setSuccessMessage();
     setGeneralError();
     setApiProgress(true);
 
@@ -46,7 +45,7 @@ function Login() {
       //     password,
       //   });
       //   setSuccessMessage(response.data.message);
-    } catch (axiosError) {
+    } catch {
       // console.log(axiosError);
       //   if (
       //     axiosError.response?.data // Eger backenden gelen responsun icinde data varsa

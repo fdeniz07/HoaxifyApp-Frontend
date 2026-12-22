@@ -17,20 +17,25 @@ export function Activation() {
     async function activate() {
       //Kullaniciya bekledigine dair birsey göstermek icin spinner ac
       setApiProgress(true);
+      setSuccessMessage(undefined);
+      setErrorMessage(undefined);
       try {
         //Dogrulama basarili ise successMessage göster
         const response = await activateUser(token);
         setSuccessMessage(response.data.message);
       } catch (axiosError) {
         // Dogrulama basarisiz ise errorMessage göster
-        setErrorMessage(axiosError.response.data.message);
+        setErrorMessage(
+          axiosError.response?.data?.message ||
+            "User activation failed. Please try again.",
+        );
       } finally {
         //sonunda spinneri kapat
         setApiProgress(false);
       }
     }
     activate();
-  }, []); //Array bos verilirse sadece bir kez calisir
+  }, [token]); //token degisirse useEffect tekrar calisir
 
   return (
     <>
@@ -39,7 +44,9 @@ export function Activation() {
           <Spinner />
         </Alert>
       )}
+
       {successMessage && <Alert>{successMessage}</Alert>}
+
       {errorMessage && <Alert styleType="danger">{errorMessage}</Alert>}
     </>
   );

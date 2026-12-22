@@ -1,9 +1,8 @@
-import { BrowserRouter, Routes, Route, createBrowserRouter, RouterProvider, createHashRouter, HashRouter } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import { Home } from "@/pages/Home";
 import SignUp from "@/pages/SignUp";
 import App from "@/App";
 import { Activation } from "@/pages/Activation";
-import UserLayout from "@/layouts/user-layout";
 import Login from "@/pages/Login";
 
 

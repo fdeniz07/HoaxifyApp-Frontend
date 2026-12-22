@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import loadUsers from "./api";
 import { Button } from "react-bootstrap";
 
@@ -7,27 +7,60 @@ const UserList = () => {
     content: [],
     last: false,
     first: true,
-    number:0
+    number: 0,
   });
 
-const getUsers = useCallback(async() => {
-    const response = await loadUsers();
-    setUserPage(response.data);
-},[])
+  const [apiProgress, setApiProgress] = useState(false);
+  const [errorMessage, setErrorMessage] = useState();
 
-  //Backenden datalari cekiyoruz
-  useEffect(() => {   
-    getUsers();
+  const getUsers = useCallback(async (page) => {
+    setApiProgress(true);
+    setErrorMessage(undefined);
+
+    try {
+      const response = await loadUsers(page);
+      setUserPage(response.data);
+    } catch (error) {
+      setErrorMessage(
+        error.response?.data?.message || "Users could not be loaded.",
+      );
+    } finally {
+      setApiProgress(false);
+    }
   }, []);
+
+  useEffect(() => {
+    getUsers(0);
+  }, [getUsers]);
 
   return (
     <>
+      <div className="mb-2">Page: {userPage.number + 1}</div>
+
       <div>UserList</div>
+
+      {errorMessage && <div className="text-danger">{errorMessage}</div>}
+
       {userPage.content.map((user) => (
         <div key={user.id}>{user.username}</div>
       ))}
-      <Button variant="warning">Previous</Button>
-      <Button variant="success">Next</Button>
+
+      <Button
+        className="me-2"
+        variant="warning"
+        disabled={userPage.first || apiProgress}
+        onClick={() => getUsers(userPage.number - 1)}
+      >
+        Previous
+      </Button>
+
+      <Button
+        variant="success"
+        disabled={userPage.last || apiProgress}
+        onClick={() => getUsers(userPage.number + 1)}
+      >
+        Next
+      </Button>
     </>
   );
 };

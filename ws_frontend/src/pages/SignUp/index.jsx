@@ -1,8 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Input } from "@/shared/components/Input";
 import { useTranslation } from "react-i18next";
 import { Alert } from "@/shared/components/Alert";
-import { Spinner } from "@/shared/components/Spinner";
 import { Button } from "@/shared/components/Button";
 import signUp from "./api";
 
@@ -81,11 +80,10 @@ function SignUp() {
   const passwordRepeatError = useMemo(() => {
     //useMemo hook'u sabit degerlerin render edilmesini engellemek icin kullanilir
     if (password && password !== passwordRepeat) {
-      //console.log("always running");
       return t("passwordMissmatch");
     }
     return "";
-  }, [password, passwordRepeat]); // sadece password ve passwordRepeat degiskenlerinde degisiklik oldugunda calisir
+  }, [password, passwordRepeat, t]);// sadece password ve passwordRepeat degiskenlerinde degisiklik oldugunda calisir
 
   return (
     <div className="container">

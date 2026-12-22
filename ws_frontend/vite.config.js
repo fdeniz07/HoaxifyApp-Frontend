@@ -9,11 +9,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8080'
+        target: 'http://localhost:8081'
       }
     }
   },
-  // Bu kisim JS ile alakali oldugu ucun tüm projelerde uygulanabilir. Kendi olusturdugumuz dosyalarda path belirtirken ../ yerine @ yazarak tanimlamamizi saglar. Src altindaki yollara otomatik erisebiliriz.
+  // Bu kisim JS ile alakali oldugu icin tüm projelerde uygulanabilir. Kendi olusturdugumuz dosyalarda path belirtirken ../ yerine @ yazarak tanimlamamizi saglar. Src altindaki yollara otomatik erisebiliriz.
   resolve: {
     alias: {
       "@": fileURLToPath(new URL('./src', import.meta.url))

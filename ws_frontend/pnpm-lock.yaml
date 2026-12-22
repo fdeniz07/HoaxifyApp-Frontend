@@ -238,7 +238,7 @@ importers:
         specifier: ^1.66.1
         version: 1.102.0
       vite:
-        specifier: ^8.2.0
+        specifier: ^8.4.4
         version: 8.4.4(sass@1.102.0)
 
 packages:

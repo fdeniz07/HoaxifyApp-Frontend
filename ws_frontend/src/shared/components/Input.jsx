@@ -1,5 +1,7 @@
+import PropTypes from "prop-types";
+
 export function Input(props) {
-  const { id, label, error, onChange,type } = props;
+  const { id, label, error, onChange, type } = props;
 
   return (
     <div className="mb-3">
@@ -16,3 +18,11 @@ export function Input(props) {
     </div>
   );
 }
+
+Input.propTypes = {
+  id: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  error: PropTypes.string,
+  onChange: PropTypes.func.isRequired,
+  type: PropTypes.string,
+};

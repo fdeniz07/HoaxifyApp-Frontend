@@ -1,32 +1,34 @@
+
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import en from "./translations/en.json"
-import tr from "./translations/tr.json"
-import de from "./translations/de.json"
 
-const initialLanguage = localStorage.getItem("lang") || navigator.language || 'en'; //Burada varsa kullanicinin daha önceki local dil ayarlari, yoksa browser ayarlari o da yoksa en secenegi gelecek
+import en from "./translations/en.json";
+import tr from "./translations/tr.json";
+import de from "./translations/de.json";
 
+const browserLanguage = navigator.language?.split("-")[0] || "en";
 
-export const i18nInstance = i18n.use(initReactI18next)
+const savedLanguage = localStorage.getItem("lang");
+
+const supportedLanguages = ["en", "tr", "de"];
+
+const initialLanguage = supportedLanguages.includes(savedLanguage)
+  ? savedLanguage
+  : supportedLanguages.includes(browserLanguage)
+    ? browserLanguage
+    : "en";
+
+export const i18nInstance = i18n.use(initReactI18next);
 
 i18nInstance.init({
-
-    resources: {
-        en: {
-            translation: en
-        },
-        tr: {
-            translation: tr
-        },
-        de: {
-            translation: de
-        },
-    },
-    // lng: "tr",
-    // fallbackLng: "en",
-    fallbackLng: navigator.language,
-
-    interpolation: {
-        escapeValue: false,
-    }
-})
+  resources: {
+    en: { translation: en },
+    tr: { translation: tr },
+    de: { translation: de },
+  },
+  lng: initialLanguage,
+  fallbackLng: "en",
+  interpolation: {
+    escapeValue: false,
+  },
+});
